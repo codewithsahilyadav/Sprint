@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <title>AgroTech Navigation</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+   <!-- Navbar -->
+<nav class="navbar">
+  <div class="logo_item">
+    <i class="bx bx-menu" id="sidebarOpen"></i>
+    <img src="Img/logo.jpg" alt="AgroTech Logo"> AgroTech
+  </div>
+
+  <div class="search_bar">
+    <input type="text" placeholder="Search" />
+  </div>
+
+  <div class="navbar_content">
+    <i class='bx bx-sun' id="darkLight"></i>
+    <i class='bx bx-bell'></i>
+    <div class="navbar_content">
+      <button id="logoutButton" class="logout-btn">Logout</button>
+    </div>
+  </div>
+</nav>
+
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="menu_content">
+        <ul class="menu_items">
+          
+  <!-- Dashboard -->
+<li class="item">
+  <a href="up.html" class="nav_link"> <!-- Changed href to point to up.html -->
+    <span class="navlink_icon">
+      <i class="bx bx-home-alt"></i>
+    </span>
+    <span class="navlink">Dashboard</span>
+  </a>
+</li>
+
+
+          <!-- Profile Management -->
+          <li class="item">
+            <a href="p.html" class="nav_link">
+              <span class="navlink_icon">
+                <i class="bx bx-user"></i>
+              </span>
+              <span class="navlink">Profile</span>
+            </a>
+          </li>
+
+          <!-- Weather & Crop Insights -->
+    <li class="item">
+    <a href="weather.html" class="nav_link">
+      <span class="navlink_icon">
+        <i class="bx bx-cloud"></i>
+      </span>
+      <span class="navlink">Weather Report</span>
+    </a>
+    </li>
+  
+
+          <!-- Marketplace -->
+          <li class="item">
+            <a href="#" class="nav_link">
+              <span class="navlink_icon">
+                <i class="bx bx-cart"></i>
+              </span>
+              <span class="navlink">Marketplace</span>
+            </a>
+          </li>
+
+          <!-- Government Schemes & Cold Storage -->
+          <li class="item">
+            <a href="scheme.html" class="nav_link">
+              <span class="navlink_icon">
+                <i class="bx bx-flag"></i>
+              </span>
+              <span class="navlink">Schemes</span>
+            </a>
+          </li>
+
+          <!-- International Trade -->
+          <li class="item">
+            <a href="#" class="nav_link">
+              <span class="navlink_icon">
+                <i class="bx bx-world"></i>
+              </span>
+              <span class="navlink">International Trade</span>
+            </a>
+          </li>
+
+          <!-- Learning & Tutorials -->
+          <li class="item">
+            <a href="l.html" class="nav_link">
+              <span class="navlink_icon">
+                <i class="bx bx-book"></i>
+              </span>
+              <span class="navlink">Learning </span>
+            </a>
+          </li>
+
+          <!-- Communication & Collaboration -->
+          <li class="item">
+            <a href="Contact.html" class="nav_link">
+              <span class="navlink_icon">
+                <i class="bx bx-message"></i>
+              </span>
+              <span class="navlink">Communication</span>
+            </a>
+          </li>
+              
+          <!-- Notifications -->
+          <li class="item">
+            <a href="#" class="nav_link">
+              <span class="navlink_icon">
+                <i class="bx bx-bell"></i>
+              </span>
+              <span class="navlink">Notifications</span>
+            </a>
+          </li>
+
+          <!-- Help & Support -->
+          <li class="item">
+            <a href="Bot.html" class="nav_link">
+              <span class="navlink_icon">
+                <i class="bx bx-help-circle"></i>
+              </span>
+              <span class="navlink">Help & Support</span>
+            </a>
+          </li>
+          
+
+        <!-- Sidebar Open / Close -->
+        <div class="bottom_content">
+          <div class="bottom expand_sidebar">
+            <span> Expand</span>
+            <i class='bx bx-log-in'></i>
+          </div>
+          <div class="bottom collapse_sidebar">
+            <span> Collapse</span>
+            <i class='bx bx-log-out'></i>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- JavaScript -->
+    <script src="index.js"></script>
+  </body>
+</html>

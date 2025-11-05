@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!----======== CSS ======== -->
+    <link rel="stylesheet" href="admin.css">
+     
+    <!----===== Iconscout CSS ===== -->
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+
+    <title>Admin Dashboard Panel</title> 
+</head>
+<body>
+    <nav>
+        <div class="logo-name">
+            <div class="logo-image">
+                <img src="Img/logo.jpg" alt="">
+            </div>
+
+            <span class="logo_name">AgroTech</span>
+        </div>
+
+        <div class="menu-items">
+            <ul class="nav-links">
+                <li><a href="#">
+                    <i class="uil uil-estate"></i>
+                    <span class="link-name">Home</span>
+                </a></li>
+                <li><a href="#">
+                    <i class="uil uil-user"></i>
+                    <span class="link-name">Farmer</span>
+                </a></li>
+                <li><a href="#">
+                    <i class="fas fa-seedling"></i>
+                    <span class="link-name">Crops</span>
+                </a></li>
+                
+                <!-- Include the correct Font Awesome CDN -->
+                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+                
+                <li><a href="#">
+                    <i class="uil uil-file-alt"></i>
+                    <span class="link-name">Report</span>
+                </a></li>
+                <li><a href="#">
+                    <i class="uil uil-bell"></i>
+                    <span class="link-name">Alert</span>
+                </a></li>
+                <li><a href="#">
+                    <i class="fa fa-headset"></i>
+                    <span class="link-name">Support</span>
+                </a></li>
+                
+                <ul class="logout-mode">
+                    <li><a href="#">
+                        <i class="uil uil-signout"></i>
+                        <span class="link-name">Logout</span>
+                    </a></li>
+    
+                    <li class="mode">
+                        <a href="#">
+                            <i class="uil uil-moon"></i>
+                        <span class="link-name">Dark Mode</span>
+                    </a>
+    
+                    <div class="mode-toggle">
+                      <span class="switch"></span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <section class="dashboard">
+        <div class="top">
+            <i class="uil uil-bars sidebar-toggle"></i>
+
+            <div class="search-box">
+                <i class="uil uil-search"></i>
+                <input type="text" placeholder="Search here...">
+            </div>
+            
+            <img src="images/profile.jpg" alt="">
+        </div>
+
+        <div class="dash-content">
+            <div class="overview">
+                <div class="title">
+                    <i class="uil uil-tachometer-fast-alt"></i>
+                    <span class="text">Dashboard</span>
+                </div>
+
+                <div class="boxes">
+                    <div class="box box1">
+                        <i class="uil uil-user"></i>
+                        <span class="text">Active Users</span>
+                        <span class="number"></span> <!-- Dynamic value from AgroTech database -->
+                    </div>
+                    <div class="box box2">
+                        <i class="uil uil-comments"></i>
+                        <span class="text">Query Raised</span>
+                        <span class="number"></span> <!-- Dynamic value from AgroTech database -->
+                    </div>
+                    <div class="box box3">
+                        <i class="uil uil-check-circle"></i>
+                        <span class="text">Query Solved</span>
+                        <span class="number"></span> <!-- Dynamic value from AgroTech database -->
+                    </div>
+                </div>
+                
+            </div>
+
+            <div class="activity">
+                <div class="title">
+                    <i class="uil uil-clock-three"></i>
+                    <span class="text">Recent Activity</span>
+                </div>
+
+                <div class="activity-data">
+                    <div class="data names">
+                      <span class="data-title">Name</span>
+                      <!-- List of names will go here -->
+                    </div>
+                    <div class="data email">
+                      <span class="data-title">Email</span>
+                      <!-- List of emails will go here -->
+                    </div>
+                    <div class="data joined">
+                      <span class="data-title">Joined</span>
+                      <!-- List of joined dates will go here -->
+                    </div>
+                    <div class="data dob">
+                      <span class="data-title">DOB</span>
+                      <!-- List of DOBs will go here -->
+                    </div>
+                    <div class="data country">
+                      <span class="data-title">Country</span>
+                      <!-- List of countries will go here -->
+                    </div>
+                  </div>
+                  
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="admin.js"></script>
+</body>
+</html>

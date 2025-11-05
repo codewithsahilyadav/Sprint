@@ -1,0 +1,181 @@
+/* Resetting some default styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body and Container Styling */
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #f7f7f7;
+  color: #333;
+  line-height: 1.6;
+}
+
+.container {
+  width: 85%;
+  margin: 0 auto;
+}
+
+
+/* About Section */
+.about {
+  background-color: #fff;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.about h2 {
+  font-size: 2.5rem;
+  color: #2b7a4b;
+  margin-bottom: 30px;
+}
+
+.about p {
+  font-size: 1.2rem;
+  color: #555;
+  width: 60%;
+  margin: 0 auto;
+}
+
+/* Features Section */
+.features {
+  background-color: #fafafa;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.features h2 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  color: #2b7a4b;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.feature-card {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+}
+
+.feature-card h3 {
+  font-size: 1.8rem;
+  color: #2b7a4b;
+}
+
+.feature-card i {
+  color: #ff9800;
+  margin-bottom: 15px;
+}
+
+/* Team Section */
+.team {
+  background-color: #fff;
+  padding: 60px 0;
+  text-align: center;
+}
+
+.team h2 {
+  font-size: 2.5rem;
+  color: #2b7a4b;
+  margin-bottom: 30px;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 40px;
+}
+
+.team-member {
+  text-align: center;
+}
+
+.team-member img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 4px solid #2b7a4b;
+  margin-bottom: 15px;
+}
+
+.team-member p {
+  font-size: 1.2rem;
+  color: #2b7a4b;
+}
+
+/* Contact Section */
+.contact {
+  background-color: #fafafa;
+  padding: 60px 0;
+}
+
+.contact h2 {
+  font-size: 2.5rem;
+  color: #2b7a4b;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.contact-info {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin-bottom: 30px;
+}
+
+.contact-item {
+  text-align: center;
+}
+
+.contact-item i {
+  font-size: 3rem;
+  color: #2b7a4b;
+  margin-bottom: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 15px;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+  margin-bottom: 20px;
+  font-size: 1rem;
+}
+
+.contact-form button {
+  padding: 12px 25px;
+  background-color: #2b7a4b;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.contact-form button:hover {
+  background-color: #388e3c;
+}
+
+/* Footer */
+footer {
+  background-color: #2b7a4b;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  font-size: 1rem;
+}

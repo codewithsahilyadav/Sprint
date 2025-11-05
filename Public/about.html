@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="about.css" />
+    <title>AgroTech | For You</title>
+  </head>
+  <body>
+    <nav>
+      <div class="nav__logo">
+        <div>A</div>
+        groTech
+      </div>
+      <ul class="nav__socials">
+        <li>
+          <a href="#"><i class="ri-twitter-fill"></i></a>
+        </li>
+        <li>
+          <a href="#"><i class="ri-facebook-circle-fill"></i></a>
+        </li>
+        <li>
+          <a href="#"><i class="ri-pinterest-line"></i></a>
+        </li>
+        <li>
+          <a href="#"><i class="ri-instagram-line"></i></a>
+        </li>
+      </ul>
+      <div class="nav__contact">
+        <div class="nav__contact__card">
+          <span><i class="ri-phone-line"></i></span>
+          <div>
+            <p>Call Us</p>
+            <h4>+91 98765 4321</h4>
+          </div>
+        </div>
+        <div class="nav__contact__card">
+          <span><i class="ri-mail-line"></i></span>
+          <div>
+            <p>Email Us</p>
+            <h4>agrotech@gmail.com</h4>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <header class="header__container">
+      <div class="header__image">
+        <img src="Img/header.jpg" alt="header" />
+      </div>
+      <div class="header__content">
+        <h1>Single Platform For All Your <span>Agriculture</span> Needs.</h1>
+        <p>
+          At AgroTech, we are committed to empowering farmers and agribusinesses
+          with innovative solutions, cutting-edge technology, and actionable insights
+          to drive growth and sustainability in agriculture.
+        </p>
+        <form action="/">
+          <div class="input__row">
+            <div class="input__group">
+              <span><i class="ri-search-line"></i></span>
+              <input type="text" placeholder="Search for Your Need" />
+            </div>
+            <div class="input__group">
+              <span><i class="ri-arrow-down-s-line"></i></span>
+              <input type="text" placeholder="Solutions" />
+            </div>
+          </div>
+          <a href="home.html">
+            <button type="button">Visit Us</button>
+        </a>
+        </form>
+      </div>
+    </header>
+
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script>const scrollRevealOption = {
+      distance: "50px",
+      origin: "bottom",
+      duration: 1000,
+    };
+    
+    ScrollReveal().reveal(".header__image img", {
+      ...scrollRevealOption,
+      origin: "right",
+    });
+    ScrollReveal().reveal(".header__content h1", {
+      ...scrollRevealOption,
+      delay: 500,
+    });
+    ScrollReveal().reveal(".header__content p", {
+      ...scrollRevealOption,
+      delay: 1000,
+    });
+    ScrollReveal().reveal(".header__content form", {
+      ...scrollRevealOption,
+      delay: 1500,
+    });
+    </script>
+  </body>
+</html>

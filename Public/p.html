@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Profile Card | AgroTech</title>
+    <link rel="stylesheet" href="p.css" />
+    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+  <body>
+    <div class="container">
+      <input type="checkbox" id="switch" />
+      <div class="outer">
+        <div class="content">
+          <label for="switch">
+            <span class="toggle">
+              <span class="circle"></span>
+            </span>
+          </label>
+          <div class="image-box">
+            <img id="profileImage" src="default-profile.jpg" alt="Profile Image" />
+            <input type="file" id="imageUpload" onchange="uploadImage()" />
+          </div>
+          <div class="details">
+            <div class="name" id="name">Name</div>
+            <div class="Gender" id="gender">Gender</div>
+            <div class="email" id="email">Email</div>
+            <div class="country" id="country">Country</div>
+            <div class="dob" id="dob">DOB</div>
+            <div class="address" id="address">Adress</div>
+            <div class="buttons">
+              <p>adress</p>
+              <button id="saveBtn" onclick="saveProfile()">Save</button>
+            </div>
+          </div>
+          <div class="media-icons">
+            <i class="fab fa-facebook-f"></i>
+            <i class="fab fa-twitter"></i>
+            <i class="fab fa-linkedin-in"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Function to fetch profile data from the backend
+      async function fetchProfileData(userId) {
+        try {
+          const response = await fetch(`http://localhost:5000/get-profile/${userId}`);
+          const data = await response.json();
+
+          if (response.ok) {
+            document.getElementById('name').innerText = data.fullName;
+            document.getElementById('gender').innerText = data.gender;
+            document.getElementById('email').innerText = data.email;
+            document.getElementById('country').innerText = data.address.country;
+            document.getElementById('dob').innerText = new Date(data.birthDate).toLocaleDateString();
+            document.getElementById('address').innerText = `${data.address.street1}, ${data.address.city}, ${data.address.region}`;
+            document.getElementById('profileImage').src = `/uploads/${data.profileImage}`; // Display the saved image
+          } else {
+            alert('❌ Error: ' + data.message);
+          }
+        } catch (error) {
+          alert('❌ Network Error. Please try again later.');
+        }
+      }
+
+      // Call the fetch function to display data (replace 'USER_ID' with actual user ID)
+      fetchProfileData('USER_ID_HERE');
+
+      // Function to handle image upload
+      function uploadImage() {
+        const fileInput = document.getElementById('imageUpload');
+        const file = fileInput.files[0];
+
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            document.getElementById('profileImage').src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+
+      // Function to save profile data
+      async function saveProfile() {
+        const profileData = {
+          fullName: document.getElementById('name').innerText,
+          email: document.getElementById('email').innerText,
+          phoneNumber: document.getElementById('phoneNumber').value, // Assuming there is an input field for phone number
+          birthDate: document.getElementById('dob').innerText,
+          gender: document.getElementById('gender').innerText,
+          address: {
+            street1: document.getElementById('street1').value, // Assuming input fields for address
+            street2: document.getElementById('street2').value,
+            country: document.getElementById('country').innerText,
+            city: document.getElementById('city').value,
+            region: document.getElementById('region').value,
+            postalCode: document.getElementById('postalCode').value,
+          },
+          profileImage: document.getElementById('profileImage').src // Assuming image is saved as base64 or file path
+        };
+
+        const formData = new FormData();
+        formData.append('fullName', profileData.fullName);
+        formData.append('email', profileData.email);
+        formData.append('phoneNumber', profileData.phoneNumber);
+        formData.append('birthDate', profileData.birthDate);
+        formData.append('gender', profileData.gender);
+        formData.append('address[street1]', profileData.address.street1);
+        formData.append('address[street2]', profileData.address.street2);
+        formData.append('address[country]', profileData.address.country);
+        formData.append('address[city]', profileData.address.city);
+        formData.append('address[region]', profileData.address.region);
+        formData.append('address[postalCode]', profileData.address.postalCode);
+
+        // Handle image upload if there's a file selected
+        const fileInput = document.getElementById('imageUpload');
+        const file = fileInput.files[0];
+        if (file) {
+          formData.append('profileImage', file);
+        }
+
+        try {
+          const response = await fetch('http://localhost:5000/p.html', {
+            method: 'POST',
+            body: formData
+          });
+          const data = await response.json();
+          if (response.ok) {
+            alert('🎉 Profile Saved Successfully!');
+          } else {
+            alert('❌ Error: ' + data.message);
+          }
+        } catch (error) {
+          alert('❌ Network Error. Please try again later.');
+        }
+      }
+
+      // Function to handle image upload
+function uploadImage() {
+  const fileInput = document.getElementById('imageUpload');
+  const file = fileInput.files[0];
+
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      document.getElementById('profileImage').src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+
+    // Hide the upload button once an image is selected
+    document.getElementById('imageUpload').style.display = 'none';
+  }
+}
+
+    </script>
+  </body>
+</html>

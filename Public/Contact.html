@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AgroTech Contact Us Form</title>
+    <link rel="stylesheet" href="Contact.css" />
+    <!-- Fontawesome CDN Link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="content">
+        <div class="left-side">
+          <div class="address details">
+            <i class="fas fa-map-marker-alt"></i>
+            <div class="topic">Address</div>
+            <div class="text-one">Address: 456 AgroTech Street, Andheri East</div>
+            <div class="text-two">, Mumbai, Maharashtra 400093, India</div>
+          </div>
+          <div class="phone details">
+            <i class="fas fa-phone-alt"></i>
+            <div class="topic">Phone</div>
+            <div class="text-one">1-800-AGROTECH</div>
+            <div class="text-two">+0098 9893 5647</div>
+          </div>
+          <div class="email details">
+            <i class="fas fa-envelope"></i>
+            <div class="topic">Email</div>
+            <div class="text-one">support@agrotech.com</div>
+            <div class="text-two">info@agrotech.com</div>
+          </div>
+        </div>
+        <div class="right-side">
+          <div class="topic-text">Send us a message</div>
+          <p>If you have any inquiries or need support regarding AgroTech, please send us a message. We're happy to assist you!</p>
+          <form id="contact-form" method="POST" action="/submit-contact">
+            <div class="input-box">
+              <input type="text" name="name" placeholder="Enter your name" required />
+            </div>
+            <div class="input-box">
+              <input type="email" name="email" placeholder="Enter your email" required />
+            </div>
+            <div class="input-box message-box">
+              <textarea name="message" placeholder="Enter your message" required></textarea>
+            </div>
+            <div class="button">
+              <input type="submit" value="Send Now" />
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+          e.preventDefault();
+      
+          // Disable the submit button to prevent multiple submissions
+          const button = document.querySelector('.button input');
+          button.disabled = true;
+      
+          // Get form data
+          const formData = new FormData(this);
+      
+          // Convert FormData to a plain object
+          const formObject = {};
+          formData.forEach((value, key) => {
+            formObject[key] = value;
+          });
+      
+          // Convert to JSON
+          const jsonData = JSON.stringify(formObject);
+      
+          // Send the data as JSON to the server
+          fetch('/submit-contact', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json', // Indicate that we're sending JSON
+            },
+            body: jsonData,
+          })
+          .then(response => response.json()) // Parse JSON response
+          .then(data => {
+            // Re-enable the submit button after the request is completed
+            button.disabled = false;
+      
+            if (data.success) {
+              // Show success message using alert and reset the form
+              alert("Message sent successfully!");
+              document.getElementById('contact-form').reset();
+            } else {
+              // Show error message using alert
+              const errorMessage = data.message || 'Something went wrong. Please try again!';
+              alert(errorMessage);
+            }
+          })
+          .catch(error => {
+            // Re-enable the submit button in case of an error
+            button.disabled = false;
+      
+            console.error('Error:', error);
+            // Show a generic error message using alert
+            alert('Something went wrong. Please try again!');
+          });
+        });
+      </script>
+      
+      
+  </body>
+</html>
